@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Чтение на английском</title>
+<meta name="claude:search" content="A daily English reading trainer for Russian speakers, laid out like printable ESL worksheets: a big level circle in the corner, a pastel skills box, numbered sections, photos, notes on interesting expressions after each text, and word-bank pills. Short articles and an episodic romantic-comedy serial in easy English are read in parts with a question after each, with tap-to-translate words, listening and grammar and vocabulary exercises. A black-and-white fairy cat mascot cheers or cries depending on the reading streak, with a Duolingo-like streak screen and week strip. Tracks points and saved words on a road from A2 to reading real romance novels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#131622);--ink:light-dark(#16182a,#eef0f8);--mut:light-dark(#5d6178,#a9aec4);
+--dot:light-dark(#d9dbe6,#262b3d);--card:light-dark(#fff,#1b1f2e);--line:light-dark(#dfe1ea,#2e3447);
+--ok:light-dark(#1f7a4d,#5fd39a);--bad:light-dark(#c8243c,#ff7b8e);
+--c:#6b4bb8;--p:#ece5fb}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.circle,.tag,.num{font-family:Outfit,system-ui,sans-serif}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:800}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(22px,2.6vw,28px);font-weight:700;line-height:1.2}h3{font-size:21px;font-weight:700;line-height:1.15}
+p{margin:0 0 12px}
+img{max-width:100%;display:block}
+.mut{color:var(--mut)}.small{font-size:14px}
+.pal{background:light-dark(var(--p),color-mix(in srgb,var(--c) 30%,#161a28))}
+.ink{color:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,#fff))}
+.dotted{background-image:radial-gradient(var(--dot) 1.3px,transparent 1.6px);background-size:20px 20px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(4vw,16px)}
+button,select,input{font-size:16px}
+button{cursor:pointer;border:0;border-radius:999px;min-height:44px;padding:0 22px;font-weight:700;color:inherit;background:none}
+button:focus-visible,select:focus-visible,input:focus-visible,.w:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.pri{background:var(--c);color:#fff}
+.pill{border:1.5px solid var(--line);border-radius:999px;padding:3px 14px;font-size:14px;font-weight:500;display:inline-block;color:var(--ink);font-family:Inter,sans-serif}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+
+/* worksheet head */
+.head{position:relative;overflow:hidden;padding:clamp(28px,5vw,56px) 0 8px}
+.circle{position:absolute;left:-56px;top:-64px;width:clamp(200px,24vw,250px);aspect-ratio:1;border-radius:50%;background:var(--c);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;padding:0 30px 38px 0;text-align:right}
+.circle b{font-size:clamp(44px,5.4vw,60px);line-height:.9;font-weight:800}
+.circle span{font-size:15px;font-weight:700}
+.htop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;padding-left:clamp(150px,19vw,210px)}
+.brand{text-align:right;font-family:Outfit,sans-serif}
+.brand b{font-size:24px;font-weight:800;display:block;line-height:1}
+.brand span{font-size:13px;color:var(--mut)}
+.skills{border-radius:20px;padding:18px 22px;margin:22px 0 0 clamp(0px,12vw,200px)}
+.skills h3{font-size:18px;margin-bottom:6px}
+.skills ul{margin:0 0 12px;padding-left:18px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;margin:6px 0 12px}
+.stats div{font-family:Outfit,sans-serif;font-size:14px;color:var(--mut)}
+.stats b{display:block;font-size:30px;line-height:1.1;color:var(--ink);font-weight:800}
+
+/* numbered sections */
+.sec{padding:clamp(24px,4vw,40px) 0}
+.st{display:flex;gap:16px;align-items:flex-start;margin-bottom:16px}
+.num{font-size:58px;font-weight:700;line-height:.8;color:var(--ink);flex:none}
+.st h2{padding-top:4px}
+.photo{border-radius:20px;overflow:hidden;box-shadow:0 10px 24px rgba(20,24,42,.18)}
+.photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.today{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center}
+.today h3{font-size:clamp(28px,3.4vw,38px);font-weight:800;margin:8px 0}
+
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.stg{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:0 14px 14px;overflow:hidden;position:relative}
+.stg.on{border-color:var(--c);border-width:2.5px}
+.stg.lock{opacity:.55}
+.dot{width:64px;height:64px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:800 20px Outfit,sans-serif;margin:-14px 0 10px -14px}
+.stg h3{font-size:18px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);font-weight:500;font-family:Inter,sans-serif;font-size:14px;min-height:34px;padding:0 12px}
+.chip:hover{border-color:var(--c)}
+.books{font-size:14px;margin:0;padding-left:18px}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:4px 0 16px}
+.bar i{display:block;height:100%;background:var(--c);border-radius:99px}
+
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.it{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;font-weight:400;min-height:0;position:relative}
+.it:hover{border-color:var(--c)}
+.it .im{aspect-ratio:16/10;overflow:hidden}
+.it .im img{width:100%;height:100%;object-fit:cover}
+.it .ph{aspect-ratio:16/10;display:grid;place-items:center;padding:16px;font:800 24px/1.1 Outfit,sans-serif;text-align:center}
+.it .lv{position:absolute;top:10px;left:10px;background:var(--c);color:#fff;border-radius:999px;padding:2px 12px;font:700 14px Outfit,sans-serif}
+.it .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}
+.it .done{color:var(--ok);font-weight:600;font-size:14px}
+.gen{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-radius:20px;padding:16px 18px;margin-top:18px}
+.gen select,.gen input{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
+.gen input{flex:1 1 220px}
+.wl{display:flex;flex-wrap:wrap;gap:8px}
+.card{border:1.5px solid var(--line);border-radius:999px;min-height:40px;padding:0 16px;font:500 15px Inter,sans-serif}
+.card small{font-size:14px;color:var(--mut);margin-left:6px}
+.card.hide small{display:none}
+footer{padding:28px 0 40px;font-size:14px;color:var(--mut)}
+
+/* reader */
+#reader{display:none}
+body.reading #home{display:none}
+body.reading #reader{display:block}
+.rbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--line)}
+.rbar .wrap{display:flex;gap:12px;align-items:center;min-height:58px}
+.rbar .t{flex:1;font:700 16px Outfit,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.back{border:1.5px solid var(--line);min-height:40px}
+.dots{display:flex;gap:5px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots i.f{background:var(--c)}
+.intro{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,36px);align-items:start}
+.warm ol{margin:0;padding-left:20px}
+.warm li{margin-bottom:6px}
+.text{max-width:740px}
+.part{font-size:17.5px;line-height:1.75}
+.w{cursor:pointer;border-radius:4px}
+.w:hover{background:var(--line)}
+.w.g{border-bottom:2px dotted var(--c);font-weight:600}
+.q{border-radius:18px;padding:16px 18px;margin:16px 0 26px}
+.q b{display:block;margin-bottom:10px;font:700 17px Outfit,sans-serif}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{background:var(--card);border:1.5px solid var(--line);font:500 15px Inter,sans-serif;text-align:left;padding:8px 16px;min-height:42px}
+.opts button.y{border-color:var(--ok);color:var(--ok);font-weight:600}
+.opts button.n{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.why{margin:10px 0 0;font-size:15px}
+.listen{display:inline-flex;align-items:center;gap:8px;min-height:38px;font-size:14px;border:1.5px solid var(--line);margin-bottom:6px}
+.listen svg{width:16px;height:16px}
+.end{text-align:center;border-radius:24px;padding:28px 18px;margin:24px 0 60px}
+.end .big{font:800 56px/1 Outfit,sans-serif}
+#pop{position:fixed;z-index:20;display:none;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px;max-width:280px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:15px}
+#pop b{font:700 17px Outfit,sans-serif}
+#pop button{min-height:36px;margin-top:8px;font-size:14px;background:var(--c);color:#fff}
+
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.today,.intro{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.htop{padding-left:120px}.circle{width:170px;left:-48px;top:-56px;padding:0 22px 28px 0}.brand{display:none}.skills{margin-left:0}.steps{grid-template-columns:minmax(0,1fr)}.num{font-size:44px}}
+/* cat buddy + streak */
+.buddy{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:16px}
+.buddy img,.cat{width:120px;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(20,24,42,.15))}
+.bub{background:var(--card);border-radius:18px;padding:12px 16px;position:relative;font-weight:500}
+.bub::before{content:"";position:absolute;left:-8px;top:24px;border:8px solid transparent;border-left:0;border-right-color:var(--card)}
+.bub b{font:800 20px Outfit,sans-serif;display:block}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:6px;background:#17202a;color:#9aa6b2;border-radius:18px;padding:12px 10px;margin-top:10px;max-width:420px;text-align:center;font:700 14px Outfit,sans-serif}
+.week .dy.now{color:#feb02a}
+.week .c{height:34px;display:grid;place-items:center}
+.week .c i{width:30px;height:30px;border-radius:50%;background:#3a4753;display:grid;place-items:center}
+.week .c.on{background:#feb02a}.week .c.on i{background:none}
+.week .c.fr{background:#8fd3ff}.week .c.fr i{background:none}
+.week .c.l{border-radius:99px 0 0 99px;margin-left:4px}.week .c.r{border-radius:0 99px 99px 0;margin-right:4px}.week .c.l.r{border-radius:99px;margin-inline:4px}
+.week svg{width:18px;height:18px}
+.cele{position:fixed;inset:0;z-index:30;background:#feb02a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px 16px;text-align:center}
+.cele[hidden]{display:none}
+.cele img{width:min(340px,70vw);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(80,40,0,.25))}
+.cele .n{font:800 clamp(90px,18vw,140px)/.9 Outfit,sans-serif;color:#fff}
+.cele h2{font-size:clamp(26px,4vw,34px);font-weight:800;color:#fff}
+.cele p{margin:0;font-weight:600;color:#3b2400;max-width:28em}
+.cele .week{width:100%;max-width:440px}
+.cele button{background:#fff;color:#3b2400;margin-top:8px;min-width:220px}
+@media(prefers-reduced-motion:no-preference){.cele .n{animation:pop .6s ease-out}.cele img{animation:pop .5s ease-out}@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}}
+@media(max-width:560px){.buddy{grid-template-columns:84px minmax(0,1fr)}.buddy img{width:84px}}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.note{border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;background:var(--card)}
+.note .ph{display:inline-block;background:var(--c);color:#fff;border-radius:999px;padding:2px 12px;font:700 16px Outfit,sans-serif}
+.note q{display:block;font-style:italic;margin:8px 0;color:var(--mut)}
+.note q::before,.note q::after{content:none}
+.note p{margin:0;font-size:15px}
+.note .no{margin-top:8px;font-size:14px;color:var(--bad)}
+.note .no s{text-decoration-thickness:1.5px}
+@media(max-width:700px){.notes{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div id="home">
+<header class="head dotted"><div class="wrap">
+  <div class="circle" id="hCircle"><b id="hLv">A2</b><span>5 мин</span></div>
+  <div class="htop">
+    <h1>Читаю на английском: путь к ромкомам</h1>
+    <div class="brand"><b>read&amp;fall</b><span>в любовь с английским</span></div>
+  </div>
+  <div class="skills pal">
+    <div class="buddy" id="buddy"></div>
+    <h3>Как это работает:</h3>
+    <ul>
+      <li>Короткий текст открывается по частям, после каждой — один вопрос.</li>
+      <li>Подчёркнутые слова уже переведены, любое другое можно нажать.</li>
+      <li>В конце 5 упражнений, за ответы — очки. Одна статья в день держит серию.</li>
+    </ul>
+    <div class="stats">
+      <div><b id="sStreak">0</b>дней подряд</div>
+      <div><b id="sXp">0</b>очков</div>
+      <div><b id="sDone">0</b>прочитано</div>
+      <div><b id="sWords">0</b>слов в словаре</div>
+    </div>
+    <div class="pills"><span class="pill">Статьи</span><span class="pill">Сериал</span><span class="pill">A2 → B2</span></div>
+  </div>
+</div></header>
+
+<section class="sec"><div class="wrap">
+  <div class="st"><span class="num">1</span><h2 id="tHead">Прочитай текст на сегодня</h2></div>
+  <div class="today" id="today"></div>
+</div></section>
+
+<section class="sec dotted"><div class="wrap">
+  <div class="st"><span class="num">2</span><div><h2>Дорога к ромкомам</h2><p class="mut" id="roadTx" style="margin:6px 0 0"></p></div></div>
+  <div class="bar"><i id="roadBar"></i></div>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="st"><span class="num">3</span><div><h2>Библиотека</h2><p class="mut" style="margin:6px 0 0">Статьи и эпизоды сериала по порядку. Эпизоды лучше читать подряд.</p></div></div>
+  <div class="lib" id="lib"></div>
+  <div class="gen pal" id="gen">
+    <b style="font-family:Outfit">Новая статья:</b>
+    <select id="gTopic" aria-label="Тема"></select>
+    <input id="gCustom" placeholder="или своя тема, например «уход за кожей»" aria-label="Своя тема">
+    <select id="gLevel" aria-label="Уровень"><option>A2</option><option>A2+</option><option>B1</option><option>B1+</option></select>
+    <button class="pri" id="gGo">Написать статью</button>
+    <span class="small" id="gMsg"></span>
+  </div>
+</div></section>
+
+<section class="sec dotted"><div class="wrap">
+  <div class="st"><span class="num">4</span><div><h2>Мои слова</h2><p class="mut" style="margin:6px 0 0">Нажми слово в тексте и добавь сюда. Нажми на слово здесь, чтобы спрятать или показать перевод.</p></div></div>
+  <p><button class="pri" id="wHide">Проверить себя</button></p>
+  <div class="wl" id="wl"></div>
+</div></section>
+<footer><div class="wrap">Прогресс сохраняется в твоём аккаунте Claude. Тексты написаны для этого сайта, фото — Unsplash.</div></footer>
+</div>
+
+<div id="reader">
+  <div class="rbar"><div class="wrap"><button class="back" id="rBack">Назад</button><span class="t" id="rTitle"></span><span class="dots" id="rDots"></span></div></div>
+  <div id="paper"></div>
+</div>
+<div id="pop" role="dialog" aria-live="polite"></div>
+<div id="cele" class="cele" role="dialog" aria-modal="true" hidden></div>
+
+<script>
+{
+const ITEMS=[
+{id:"a1",kind:"Статья",stage:0,level:"A2",min:4,title:"The Third Place",ru:"Почему кафе кажется домом",
+parts:[
+{p:["Where do you feel at home? For many people, the answer is not their {flat|квартира} and not their office. It is a small coffee shop around the corner. {Sociologists|социологи} call it a 'third place': not home, not work, but somewhere {in between|посередине}.",
+"In a third place, you can sit alone with a book and nobody thinks it is strange. You can order a coffee and a piece of cake, open your laptop or just watch people. The {barista|бариста} knows your name. Maybe she even knows your order."],
+q:{q:"What is a 'third place'?",o:["A place between home and work","A second office","A room in your flat"],a:0}},
+{p:["Why do we need these places? First, they are {cheap|дешёвые}: one cup of tea is enough to stay for an hour. Second, they are {neutral|нейтральные}: nobody is the boss there. Third, they help us feel part of a {community|сообщество}.",
+"You see the same faces every day, and slowly {strangers|незнакомцы} become {familiar|знакомые}. Some people say that a good café is like a {cosy|уютная} living room for the whole street."],
+q:{q:"Why are third places cheap?",o:["One drink is enough to stay","Coffee is free there","Your boss pays"],a:0}},
+{p:["In big cities, many people live alone. A third place gives them a little {warmth|тепло} without any {pressure|давление}. You don't have to talk to anyone, but you can. And sometimes that is how friendships, and even love stories, begin.",
+"So next time you order a flat white, look around. The person at the next table might be a future friend."],
+q:{q:"What can begin in a third place?",o:["Friendships and love stories","Only work meetings","Nothing at all"],a:0}}],
+ex:[
+{q:"I'd like ___ water and ___ piece of cake.",o:["some / a","a / some","an / some"],a:0,why:"Water — неисчисляемое, поэтому some. Piece — исчисляемое, поэтому a piece."},
+{q:"Can you give me ___ advice about cafés?",o:["some","an","a"],a:0,why:"Advice неисчисляемое: some advice или a piece of advice, но не an advice."},
+{q:"In a third place you must talk to people.",o:["True","False"],a:1,why:"В тексте: You don't have to talk to anyone."},
+{q:"cosy — это…",o:["уютный","шумный","дорогой"],a:0},
+{q:"Какое слово значит «незнакомец»?",o:["stranger","strange","strong"],a:0,why:"Strange — странный, stranger — незнакомец."}]},
+
+{id:"s1",kind:"Сериал · эпизод 1",stage:0,level:"A2",min:4,title:"Flat White, No Sugar",ru:"Мия получает странную записку",
+parts:[
+{p:["Mia was always late. Every morning at 8:15 she ran into the Corner Café, said 'Flat white, no sugar!' and ran out again. She worked in a bookshop across the street, and her boss, Mrs Patel, did not like {excuses|оправдания}.",
+"That Monday it was raining. The café was full, and the new barista was very slow. He had dark hair, a {serious|серьёзное} face and a small {scar|шрам} above his {eyebrow|бровь}."],
+q:{q:"Where did Mia work?",o:["In a bookshop","In a café","In an office"],a:0}},
+{p:["“Name?” he asked. “Mia,” she said. “M-I-A.” He wrote it on the cup {without|без} a smile. Three minutes later he called, “Mia!”, and she {grabbed|схватила} the cup and ran.",
+"At work, she took off the cardboard {sleeve|картонный держатель} to throw it away and stopped. Inside, in small black letters, someone had written: Same time tomorrow? — L."],
+q:{q:"What was inside the sleeve?",o:["A short message","Some money","A phone number"],a:0}},
+{p:["Mia read it three times. Who was L? The serious barista? He didn't even smile at her.",
+"“Mrs Patel,” she said, “do you know anyone whose name starts with L?” “Lots of people,” said Mrs Patel. “Now please open the shop. You're late {again|снова}.”",
+"All day Mia couldn't stop thinking about the note. Was it a joke? A {mistake|ошибка}? Or was it really for her?"],
+q:{q:"How did Mia feel after reading the note?",o:["Curious","Bored","Angry"],a:0}}],
+ex:[
+{q:"Mia always ordered ___ flat white.",o:["a","an","some"],a:0,why:"Одна чашка кофе в кафе — исчисляемое: a flat white."},
+{q:"She always had ___ excuse for being late.",o:["an","a","some"],a:0,why:"Excuse начинается с гласного звука, поэтому an."},
+{q:"That Monday it ___ raining.",o:["was","were","is"],a:0,why:"It + was в прошедшем продолженном."},
+{q:"The new barista smiled a lot.",o:["True","False"],a:1,why:"He wrote it on the cup without a smile."},
+{q:"grabbed — это…",o:["схватила","уронила","купила"],a:0}]},
+
+{id:"a2",kind:"Статья",stage:1,level:"A2+",min:5,title:"Swipe Right?",ru:"Работают ли приложения для знакомств",
+parts:[
+{p:["Millions of people around the world use dating apps. The idea is simple: you look at photos, read a short {profile|анкета} and {swipe|смахнуть} right if you like the person, or left if you don't. If two people swipe right, it's a {match|совпадение, «мэтч»}.",
+"It sounds easy and fun. So why do so many users say they feel tired?"],
+q:{q:"What happens when two people swipe right?",o:["It's a match","They pay money","The app closes"],a:0}},
+{p:["Psychologists talk about {choice overload|перегрузка выбором}. When you have too many options, it is harder to choose, and you are less happy with your choice. In a supermarket, ten kinds of jam are easier than fifty. With people, it's the same: there is always one more profile, one more match, one more 'maybe'.",
+"Many users also feel {pressure|давление} to look perfect. They choose their best photos and write funny {bios|описания профиля}. But a profile is not a person."],
+q:{q:"What is 'choice overload'?",o:["Too many options make choosing harder","There are no options","Jam is too expensive"],a:0}},
+{p:["So do dating apps work? For some people, yes: many couples meet online today. But experts often give the same {advice|совет}: don't chat for weeks. If you like someone, {suggest|предложи} a real meeting: a walk, a coffee, an {exhibition|выставка}. Real {chemistry|«химия», притяжение} happens {face to face|лицом к лицу}.",
+"And if you prefer the old way, meeting someone in a bookshop or a café, that still works too. Ask any romantic comedy."],
+q:{q:"What do experts advise?",o:["Meet in real life soon","Chat for many weeks","Never use apps"],a:0}}],
+ex:[
+{q:"She gave me ___ good advice.",o:["some","a","an"],a:0,why:"Advice неисчисляемое."},
+{q:"I need ___ information about this app.",o:["some","an","a"],a:0,why:"Information неисчисляемое: some information."},
+{q:"Choice overload makes people happier.",o:["True","False"],a:1,why:"Наоборот: you are less happy with your choice."},
+{q:"suggest — это…",o:["предложить","запретить","ответить"],a:0},
+{q:"Let's meet ___ face to face.",o:["—","a","the"],a:0,why:"Face to face — устойчивое выражение без артикля."}]},
+
+{id:"s2",kind:"Сериал · эпизод 2",stage:1,level:"A2+",min:4,title:"Two Ls",ru:"В кафе оказывается два «L»",
+parts:[
+{p:["On Tuesday Mia was not late. She was early, fifteen minutes early, which never happened. She {pretended|сделала вид} to read the menu, but really she was looking at the people in the café.",
+"The serious barista was there. His name {badge|бейджик} said LEO. L. Mia's heart jumped."],
+q:{q:"Why did Mia come early?",o:["To look for L","She had a meeting","The shop was closed"],a:0}},
+{p:["But then a tall man in a blue coat came in. “Morning, Leo!” he said. “The usual, please.” Leo nodded. “Sure, Luke.”",
+"Luke. Another L. Luke had a big smile and perfect teeth, like an actor in an {advert|реклама}. He looked at Mia and smiled. Mia {blushed|покраснела}."],
+q:{q:"Who is Luke?",o:["A customer with a big smile","Mia's boss","Leo's dog"],a:0}},
+{p:["“Flat white, no sugar?” Leo asked her. “How do you know?” “You say it every morning. Very fast. Like a {spy|шпион}.”",
+"Was that a joke? His face was still serious. Mia took her cup. There was no note this time, just her name in very {neat|аккуратные} letters, and a tiny heart above the i.",
+"But who drew it? Leo, or Luke?"],
+q:{q:"What was on the cup this time?",o:["Her name and a tiny heart","A long letter","Nothing"],a:0}}],
+ex:[
+{q:"There ___ two men with L names in the café.",o:["were","was","are"],a:0,why:"Two men — множественное число, прошедшее время: were."},
+{q:"Luke was like ___ actor in an advert.",o:["an","a","some"],a:0,why:"Actor начинается с гласного звука."},
+{q:"Mia usually came early.",o:["True","False"],a:1,why:"Fifteen minutes early, which never happened."},
+{q:"blushed — это…",o:["покраснела","засмеялась","ушла"],a:0},
+{q:"pretend to read — это…",o:["делать вид, что читаешь","любить читать","читать вслух"],a:0}]},
+
+{id:"a3",kind:"Статья",stage:1,level:"B1",min:5,title:"Your Brain on a Crush",ru:"Что происходит в мозге, когда ты влюблена",
+parts:[
+{p:["Your hands are {sweaty|потные}, your heart is beating fast and you can't stop checking your phone. Congratulations: you have a {crush|влюблённость, «краш»}.",
+"Scientists say that a crush is partly chemistry. When you see the person you like, your brain {releases|выделяет} {dopamine|дофамин}, a chemical connected with pleasure and {reward|награда}. That's why you want to see them again and again."],
+q:{q:"Why do you want to see your crush again and again?",o:["Because of dopamine","Because you are hungry","Because of the weather"],a:0}},
+{p:["At the same time, your body produces {adrenaline|адреналин}, the 'fight or flight' chemical. It makes your heart beat faster and sometimes makes you {clumsy|неуклюжий}.",
+"Have you ever dropped your keys or said something silly in front of someone you like? Now you know who to {blame|винить}. Many people also think about the other person all the time, a bit like a song that gets {stuck|застряла} in your head."],
+q:{q:"What can adrenaline do?",o:["Make you clumsy","Make you sleepy","Make you taller"],a:0}},
+{p:["The good news: a crush usually doesn't last forever. After some time, the strong feelings either calm down or turn into something deeper, a real {attachment|привязанность}. Excitement slowly becomes comfort.",
+"So if you feel a little crazy right now, relax. It's not you. It's your brain doing its job, and writers of romantic comedies are very {grateful|благодарны} for it."],
+q:{q:"What often happens to a crush over time?",o:["It calms down or becomes deeper","It gets stronger forever","It turns into hate"],a:0}}],
+ex:[
+{q:"She has ___ crush on her neighbour.",o:["a","some","an"],a:0,why:"Crush здесь исчисляемое: a crush on someone."},
+{q:"Adrenaline is the 'fight or ___' chemical.",o:["flight","fly","light"],a:0},
+{q:"A crush always lasts forever.",o:["True","False"],a:1,why:"A crush usually doesn't last forever."},
+{q:"clumsy — это…",o:["неуклюжий","смелый","грустный"],a:0},
+{q:"I bought ___ chocolate for him.",o:["some","a","an"],a:0,why:"Chocolate как вещество неисчисляемое: some chocolate (но a box of chocolates)."}]},
+
+{id:"s3",kind:"Сериал · эпизод 3",stage:1,level:"B1",min:5,title:"Not Luke",ru:"Мия решает узнать правду",
+parts:[
+{p:["On Wednesday Mia had a plan. She wrote on a {napkin|салфетка}: Who are you? — M. Then she ordered her coffee and left the napkin under the sugar bowl, near the {counter|стойка}, where both Leo and Luke could see it.",
+"All morning she sold books and checked the window every five minutes. Mrs Patel noticed, but said nothing. She just raised one eyebrow."],
+q:{q:"Where did Mia leave her note?",o:["Under the sugar bowl","In a book","On Leo's coat"],a:0}},
+{p:["At lunch she came back. The napkin was gone. Instead, a cup with her name was waiting on the counter, but she didn't order anything.",
+"“This is for you,” Leo said. “Hot chocolate. It's {on the house|за счёт заведения}.” On the sleeve, in the same small black letters: Not Luke. — L."],
+q:{q:"What did Mia get at lunch?",o:["A free hot chocolate","A flat white","A sandwich"],a:0}},
+{p:["Mia looked at Leo. Leo looked at the coffee machine very carefully. “So it's you,” she said. “Why didn't you just talk to me?”",
+"“You're always running,” he said, and for the first time, he smiled. It was a small, {crooked|кривоватая} smile, and it changed his whole face. “I needed you to stop for one minute.”",
+"Behind her, the door opened. “Mia?” said a voice. It was Mrs Patel, and she was holding a cup with the letter L on it. To be continued…"],
+q:{q:"Why didn't Leo talk to Mia before?",o:["She was always running","He was too busy","He didn't like her"],a:0}}],
+ex:[
+{q:"Why ___ you just talk to me?",o:["didn't","don't","weren't"],a:0,why:"Вопрос о прошлом с вспомогательным did: Why didn't you…?"},
+{q:"It's on the house — это значит…",o:["бесплатно, за счёт заведения","на крыше","дома"],a:0},
+{q:"Mia ordered a hot chocolate at lunch.",o:["True","False"],a:1,why:"She didn't order anything."},
+{q:"She wrote ___ short note on ___ napkin.",o:["a / a","some / a","a / some"],a:0,why:"Note и napkin исчисляемые."},
+{q:"crooked smile — это…",o:["кривоватая улыбка","широкая улыбка","грустная улыбка"],a:0}]}
+];
+const META={
+a1:{img:"img/a1.jpg",goal:["Понимать короткую статью о городской жизни","Грамматика: a / an / some, исчисляемые и неисчисляемые"],warm:["Where do you like to read or work outside home?","Do you have a favourite café? Why do you like it?"]},
+s1:{img:"img/s1.jpg",goal:["Следить за сюжетом короткой истории","Грамматика: Past Simple, a / an"],warm:["Are you usually early or late?","Have you ever got a note from a stranger? What did it say?"]},
+a2:{img:"img/a2.jpg",goal:["Понимать статью с мнениями экспертов","Лексика свиданий: match, profile, swipe, chemistry"],warm:["Have you ever used a dating app?","Where is the best place to meet someone new?"]},
+s2:{img:"img/s2.jpg",goal:["Понимать диалоги и шутки героев","Грамматика: was / were, a / an"],warm:["Who do you think 'L' is?","What do you notice first about a new person?"]},
+a3:{img:"img/a3.jpg",goal:["Понимать научно-популярный текст простым языком","Лексика чувств: crush, clumsy, attachment"],warm:["What happens to you when you like someone?","Do you remember your first crush?"]},
+s3:{img:"img/s3.jpg",goal:["Понимать поворот сюжета и намёки","Грамматика: did / didn't в вопросах и отрицаниях"],warm:["What would you write to a secret admirer?","Leo or Luke: who is a better match for Mia?"]}};
+ITEMS.forEach(x=>Object.assign(x,META[x.id]||{}));
+const NOTES={
+a1:[
+{p:"feel at home",ex:"Where do you feel at home?",why:"После feel сразу идёт состояние: feel happy, feel tired, feel at home. Русское «как дома» переводится без «как»: feel at home и есть «чувствовать себя как дома». Похожее: Make yourself at home! — Будь как дома!",no:"Where do you feel like at home?"},
+{p:"around the corner",ex:"a small coffee shop around the corner",why:"«За углом», то есть совсем рядом. Бывает и про время: Christmas is around the corner — Рождество уже скоро.",no:"behind the corner"},
+{p:"nobody thinks",ex:"nobody thinks it is strange",why:"В английском в предложении бывает только одно отрицание. Nobody уже значит «никто не», поэтому глагол остаётся утвердительным.",no:"nobody doesn't think"},
+{p:"don't have to",ex:"You don't have to talk to anyone",why:"Don't have to значит «не обязательно, можно не делать». А mustn't значит «нельзя». Это очень разные вещи: You mustn't talk — молчать обязательно.",no:"You mustn't talk to anyone (в значении «можно не говорить»)"}],
+s1:[
+{p:"run into",ex:"she ran into the Corner Café",why:"Run into a place — вбежать куда-то. Но run into someone — случайно встретить кого-то: I ran into Leo yesterday. Это классика ромкомов!",no:""},
+{p:"across the street",ex:"a bookshop across the street",why:"«Напротив, через дорогу». Across значит «на другой стороне чего-то». In front of — прямо перед, без дороги между вами.",no:"in front of the street"},
+{p:"someone had written",ex:"someone had written: Same time tomorrow?",why:"Это Past Perfect (had + 3-я форма). Записку написали раньше, чем Мия её нашла. Так рассказ показывает, что было «ещё раньше».",no:""},
+{p:"couldn't stop thinking",ex:"Mia couldn't stop thinking about the note",why:"Stop + -ing значит перестать что-то делать. Stop + to значит остановиться, чтобы что-то сделать: She stopped to buy coffee — она остановилась купить кофе.",no:"couldn't stop to think"}],
+a2:[
+{p:"swipe right",ex:"swipe right if you like the person",why:"Из приложений знакомств это ушло в обычную речь со значением «одобрить, сказать да»: I'd swipe right on that idea.",no:""},
+{p:"too many / too much",ex:"When you have too many options",why:"Too many ставится перед исчисляемыми (options, profiles), too much — перед неисчисляемыми (pressure, information). Это та же тема, что в твоём учебнике.",no:"too much options"},
+{p:"it's the same",ex:"With people, it's the same",why:"Same почти всегда идёт с the: the same idea, it's the same. Это одно из главных исключений с артиклями.",no:"it's same"},
+{p:"face to face",ex:"Real chemistry happens face to face",why:"Парные выражения идут без артиклей: face to face, side by side, day by day, step by step.",no:"a face to a face"}],
+s2:[
+{p:"which never happened",ex:"fifteen minutes early, which never happened",why:"Which здесь относится ко всей предыдущей мысли: «что никогда не случалось». В таком месте ставят which, а не what.",no:"what never happened"},
+{p:"pretend to do",ex:"She pretended to read the menu",why:"Pretend значит «делать вид, притворяться», а не «претендовать». Это ложный друг переводчика. После него идёт to + глагол.",no:"pretended reading"},
+{p:"The usual, please",ex:"“The usual, please.”",why:"«Мне как обычно». Так говорят постоянные гости в кафе или баре. The usual — существительное, поэтому с the.",no:""},
+{p:"How do you know?",ex:"“How do you know?”",why:"В вопросе нужен вспомогательный глагол do или does. В разговоре его иногда глотают, но писать и учить стоит полную форму.",no:"How you know?"}],
+a3:[
+{p:"have a crush on",ex:"you have a crush",why:"Влюблённость в кого-то: I have a crush on him. Предлог только on.",no:"a crush in / to him"},
+{p:"who to blame",ex:"Now you know who to blame",why:"Вопросительное слово + to + глагол: what to do, where to go, who to blame. Это коротко и звучит очень естественно.",no:"who must blame"},
+{p:"get stuck",ex:"a song that gets stuck in your head",why:"Get + прилагательное значит «стать каким-то»: get tired, get angry, get stuck. Это живая разговорная замена become.",no:""},
+{p:"It's not you",ex:"It's not you. It's your brain",why:"«Дело не в тебе». Отсылка к знаменитой фразе из ромкомов при расставании: It's not you, it's me.",no:""}],
+s3:[
+{p:"on the house",ex:"It's on the house",why:"«За счёт заведения, бесплатно». Так говорят в кафе, барах и ресторанах. С крышей и домом не связано.",no:""},
+{p:"just",ex:"Why didn't you just talk to me?",why:"Just здесь значит «просто, всего лишь» и добавляет эмоцию: «Почему ты просто не поговорил со мной?» В диалогах ромкомов just встречается постоянно.",no:""},
+{p:"for the first time",ex:"for the first time, he smiled",why:"«Впервые». Не путай с at first — «сначала, поначалу»: At first I didn't like him.",no:"at the first time"},
+{p:"To be continued",ex:"To be continued…",why:"«Продолжение следует». Это пассивный инфинитив: to be + 3-я форма.",no:""}]};
+ITEMS.forEach(x=>{if(NOTES[x.id])x.notes=NOTES[x.id]});
+const LVC={"A2":["#6b4bb8","#ece5fb"],"A2+":["#2e7d5b","#dcefe5"],"B1":["#1f5fbf","#dbe8fb"],"B1+":["#102a5c","#d6e2f5"],"B2":["#3d6b57","#f8e3d5"]};
+const pal=lv=>{const c=LVC[lv]||LVC.A2;return `--c:${c[0]};--p:${c[1]}`};
+
+const STAGES=[
+{n:"Разогрев",lv:"A2",xp:0,t:["кафе и еда","город","путешествия","домашние животные","сон","деньги и покупки"]},
+{n:"Люди вокруг",lv:"A2+",xp:150,t:["дружба","свидания","работа","соцсети","мода","кино и сериалы"]},
+{n:"Чувства",lv:"B1",xp:400,t:["влюблённость","расставания","small talk","флирт","идиомы про любовь","психология отношений"]},
+{n:"Язык ромкомов",lv:"B1+",xp:800,t:["диалоги и ирония","британский и американский английский","сленг","внутренний монолог героини","свадьбы и семьи"]},
+{n:"Ромком в оригинале",lv:"B2",xp:1300,books:["Jenny Han — To All the Boys I've Loved Before (самый лёгкий язык)","Sophie Kinsella — Can You Keep a Secret?","Beth O'Leary — The Flatshare","Emily Henry — Beach Read"]}];
+const GOAL=1300;
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+const LS="readdaily.v1";
+let S={done:{},xp:0,days:[],words:[],gen:[]};
+try{const x=JSON.parse(localStorage.getItem(LS));if(x)S={...S,...x}}catch(e){}
+let db=null,uid=null,saving=false,again=false,sample=null,tts=null;
+
+const all=()=>[...ITEMS,...(S.gen||[])];
+const lvOf=it=>LVC[it.level]?it.level:"A2";
+const key=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const active=()=>new Set([...S.days,...(S.frozen||[])]);
+function useFreeze(){
+  // пропущенные дни до вчера закрываются заморозками, если их хватает
+  const set=active();const d=new Date();d.setDate(d.getDate()-1);
+  const miss=[];
+  while(!set.has(key(d))&&miss.length<4){miss.push(key(d));d.setDate(d.getDate()-1)}
+  if(!miss.length||!set.has(key(d))||miss.length>(S.freeze||0))return 0;
+  S.frozen=[...(S.frozen||[]),...miss];S.freeze-=miss.length;save();return miss.length;
+}
+function streak(){
+  const set=active();const d=new Date();
+  if(!set.has(today()))d.setDate(d.getDate()-1);
+  let n=0;
+  for(;;){const k=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());if(!set.has(k))break;n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+function merge(a,b){
+  const w=new Map();[...(a.words||[]),...(b.words||[])].forEach(x=>w.set(x.en.toLowerCase(),x));
+  const g=new Map();[...(a.gen||[]),...(b.gen||[])].forEach(x=>g.set(x.id,x));
+  return {freeze:Math.max(a.freeze||0,b.freeze||0),best:Math.max(a.best||0,b.best||0),frozen:[...new Set([...(a.frozen||[]),...(b.frozen||[])])],done:{...(a.done||{}),...(b.done||{})},xp:Math.max(a.xp||0,b.xp||0),days:[...new Set([...(a.days||[]),...(b.days||[])])],words:[...w.values()],gen:[...g.values()].slice(-30)};
+}
+function save(){
+  try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+  if(!db||!uid)return;
+  if(saving){again=true;return}
+  saving=true;
+  db.doc("data/users/"+uid+"/progress").set(JSON.parse(JSON.stringify(S))).catch(()=>{}).finally(()=>{saving=false;if(again){again=false;save()}});
+}
+const pic=(it,cls)=>it.img?`<div class="${cls}"><img src="${esc(it.img)}" alt=""></div>`:`<div class="ph pal" style="${pal(lvOf(it))}">${esc(it.title)}</div>`;
+
+/* ---------- котик и серия ---------- */
+const CAT={hello:"img/mascot/hello.png",party:"img/mascot/party.png",sad:"img/mascot/sad.png"};
+const cat=m=>CAT[m]||CAT.hello;
+const dn=n=>{const a=n%10,b=n%100;return a===1&&b!==11?"день":a>=2&&a<=4&&(b<12||b>14)?"дня":"дней"};
+const CHECK=`<svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#17202a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const STAR=`<svg viewBox="0 0 20 20"><path d="M10 2l2.4 5 5.4.6-4 3.7 1.1 5.4L10 14l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" fill="none" stroke="#9aa6b2" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+const SNOW=`<svg viewBox="0 0 20 20"><path d="M10 2v16M3 6l14 8M17 6L3 14" stroke="#17202a" stroke-width="2" stroke-linecap="round"/></svg>`;
+function week(){
+  const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);
+  const days=[...Array(7)].map((_,i)=>{const x=new Date(d);x.setDate(d.getDate()+i);return key(x)});
+  const set=new Set(S.days),fr=new Set(S.frozen||[]),t=today(),on=k=>set.has(k)||fr.has(k);
+  const names=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+  return `<div class="week" aria-label="Эта неделя">${names.map((n,i)=>`<span class="dy ${days[i]===t?"now":""}">${n}</span>`).join("")}${days.map((k,i)=>{
+    if(on(k)){const cls=(fr.has(k)?"fr":"on")+(!on(days[i-1])?" l":"")+(!on(days[i+1])?" r":"");return `<span class="c ${cls}"><i>${fr.has(k)?SNOW:CHECK}</i></span>`}
+    return `<span class="c"><i style="${i===6&&k>=t?"background:none":""}">${i===6&&k>=t?STAR:""}</i></span>`}).join("")}</div>`;
+}
+function buddy(){
+  const st=streak(),read=S.days.includes(today()),h=new Date().getHours();
+  let m="hello",t,s;
+  if(read){m="party";t=`${st} ${dn(st)} подряд!`;s="Сегодня уже прочитано. Ты в ударе, увидимся завтра.";}
+  else if(!S.days.length){t="Привет! Я твой котик-чтец.";s="Давай прочитаем первый текст: это всего 5 минут.";}
+  else if(st===0){m="sad";t="Серия прервалась…";s="Ничего страшного. Один текст сегодня, и начнём новую."+(S.best?` Твой рекорд: ${S.best} ${dn(S.best)}.`:"");}
+  else if(h>=20){t=`Серия ${st} ${dn(st)} сгорит в полночь!`;s="Один короткий текст, и она спасена.";}
+  else{t=`Серия: ${st} ${dn(st)}`;s="Сегодняшний текст уже ждёт тебя.";}
+  if(S.freeze)s+=` Заморозок в запасе: ${S.freeze}.`;
+  $("buddy").innerHTML=`<img src="${cat(m)}" alt="Котик"><div><div class="bub"><b>${esc(t)}</b>${esc(s)}</div>${S.days.length?week():""}</div>`;
+}
+function celebrate(earned){
+  const st=streak(),miles=[3,7,14,30,50,100,150,200,365];
+  const mile=miles.includes(st);
+  const sub=st===1?"Первый день! Начало положено, завтра будет уже два."
+    :mile?`Это ${st} ${dn(st)} без пропусков! Котик гордится тобой.`
+    :st>=(S.best||0)&&st>2?"Это твой новый рекорд!":"Возвращайся завтра, чтобы не прервать серию.";
+  const c=$("cele");
+  c.innerHTML=`<img src="${cat("party")}" alt="Котик празднует"><div class="n">${st}</div><h2>${st===1?"день в ударе!":dn(st)+" в ударе!"}</h2><p>${esc(sub)}</p>${earned?`<p>За неделю подряд ты получила заморозку серии: один пропуск её не сломает.</p>`:""}${week()}<button id="celeOk">Продолжить</button>`;
+  c.hidden=false;$("celeOk").focus();
+}
+
+/* ---------- home ---------- */
+function home(){
+  const done=Object.keys(S.done).length;
+  buddy();
+  $("sStreak").textContent=streak();$("sXp").textContent=S.xp;$("sDone").textContent=done;$("sWords").textContent=S.words.length;
+  const stIdx=STAGES.reduce((k,s,i)=>S.xp>=s.xp?i:k,0),stg=STAGES[stIdx];
+  document.documentElement.style.setProperty("--c",LVC[stg.lv][0]);document.documentElement.style.setProperty("--p",LVC[stg.lv][1]);
+  $("hLv").textContent=stg.lv;
+  const next=all().find(x=>!S.done[x.id]);
+  $("tHead").textContent=S.days.includes(today())?"Ещё один текст на сегодня":"Прочитай текст на сегодня";
+  $("today").innerHTML=next?`<div class="photo" style="${pal(lvOf(next))}">${next.img?`<img src="${esc(next.img)}" alt="">`:`<div class="it"><div class="ph pal">${esc(next.title)}</div></div>`}</div><div style="${pal(lvOf(next))}"><div class="pills"><span class="pill">${esc(next.kind)}</span><span class="pill">${esc(next.level)}</span><span class="pill">${esc(next.min||5)} мин</span></div><h3>${esc(next.title)}</h3><p class="mut">${esc(next.ru)}</p><button class="pri" data-open="${esc(next.id)}">Начать читать</button></div>`
+    :`<div class="skills pal" style="margin:0"><h3>Всё прочитано</h3><p>Выбери тему в библиотеке, и Claude напишет новую статью с упражнениями. Новый эпизод сериала попроси у Claude в чате.</p><button class="pri" id="toGen">К новой статье</button></div>`;
+  $("roadBar").style.width=Math.min(100,S.xp/GOAL*100)+"%";
+  $("roadTx").textContent=S.xp>=GOAL?"Ты дошла до ромкомов. Бери книгу!":`Сейчас этап «${stg.n}». До ромкома в оригинале — ${GOAL-S.xp} очков, это примерно ${Math.ceil((GOAL-S.xp)/20)} текстов.`;
+  $("steps").innerHTML=STAGES.map((s,i)=>`<div class="stg ${i===stIdx?"on":""} ${i>stIdx?"lock":""}" style="${pal(s.lv)}"><div class="dot">${s.lv}</div><h3>${s.n}</h3><p class="small mut">с ${s.xp} очков</p>${s.books?`<ol class="books">${s.books.map(b=>`<li>${esc(b)}</li>`).join("")}</ol>`:`<div class="chips">${s.t.map(t=>`<button class="chip" data-topic="${esc(t)}" data-lv="${s.lv}">${esc(t)}</button>`).join("")}</div>`}</div>`).join("");
+  $("lib").innerHTML=all().map(x=>`<button class="it" data-open="${esc(x.id)}" style="${pal(lvOf(x))}">${pic(x,"im")}<span class="lv">${esc(x.level)}</span><span class="tx"><span class="small mut">${esc(x.kind)}</span><h3>${esc(x.title)}</h3><span class="mut">${esc(x.ru)}</span>${S.done[x.id]?`<span class="done">Прочитано · ${esc(S.done[x.id].score)}/${esc(S.done[x.id].of)}</span>`:""}</span></button>`).join("");
+  if(!$("gTopic").options.length)$("gTopic").innerHTML=STAGES.filter(s=>s.t).flatMap(s=>s.t.map(t=>`<option>${esc(t)}</option>`)).join("");
+  $("wl").innerHTML=S.words.length?S.words.slice().reverse().map(w=>`<button class="card">${esc(w.en)}<small>${esc(w.ru)}</small></button>`).join(""):`<p class="mut">Пока пусто.</p>`;
+}
+
+/* ---------- reader ---------- */
+let R=null;
+function tokens(str){
+  return String(str).replace(/\{([^|}]+)\|([^}]+)\}|([A-Za-z][A-Za-z'’-]*)|([^A-Za-z{]+|\{)/g,(m,gw,gr,w)=>{
+    if(gw)return `<span class="w g" tabindex="0" data-ru="${esc(gr)}">${esc(gw)}</span>`;
+    if(w)return `<span class="w" tabindex="0">${esc(w)}</span>`;
+    return esc(m);
+  });
+}
+const plain=s=>String(s).replace(/\{([^|}]+)\|[^}]+\}/g,"$1");
+function qHtml(q,key,ans){
+  return `<div class="q pal"><b>${esc(q.q)}</b><div class="opts">${q.o.map((o,i)=>{let c="";if(ans){if(i===q.a&&ans.ok)c="y";else if(ans.tried.includes(i)&&i!==q.a)c="n"}return `<button data-q="${key}" data-i="${i}" class="${c}" ${ans&&ans.ok?"disabled":""}>${esc(o)}</button>`}).join("")}</div>${ans&&ans.ok&&q.why?`<p class="why">${esc(q.why)}</p>`:""}${ans&&!ans.ok&&ans.tried.length?`<p class="why" style="color:var(--bad)">Не совсем. Попробуй ещё раз.</p>`:""}</div>`;
+}
+function open(id){R={id,part:0,ans:{},ex:0,fin:false};document.body.classList.add("reading");draw();scrollTo(0,0)}
+function draw(){
+  const it=all().find(x=>x.id===R.id);if(!it){close();return}
+  const lv=lvOf(it);
+  $("reader").setAttribute("style",pal(lv));
+  $("rTitle").textContent=it.title;
+  const total=it.parts.length+1,cur=R.fin?total:Math.min(R.part,it.parts.length);
+  $("rDots").innerHTML=Array.from({length:total},(_,i)=>`<i class="${i<cur?"f":""}"></i>`).join("");
+  const goal=it.goal||["Понимать текст на тему: "+it.ru,"Новые слова и грамматика в контексте"];
+  const warm=it.warm&&it.warm.length?it.warm:null;
+  let n=1;
+  let h=`<header class="head dotted"><div class="wrap"><div class="circle"><b>${esc(it.level)}</b><span>${esc(it.min||5)} мин</span></div>
+  <div class="htop"><h1>${esc(it.title)}</h1><div class="brand"><b>read&amp;fall</b><span>${esc(it.kind)}</span></div></div>
+  <div class="skills pal"><h3>Цели:</h3><ul>${goal.map(g=>`<li>${esc(g)}</li>`).join("")}</ul><div class="pills"><span class="pill">${esc(it.kind)}</span><span class="pill">${esc(it.ru)}</span></div></div></div></header>
+  <section class="sec"><div class="wrap"><div class="intro">${pic(it,"photo")}<div class="warm">${warm?`<div class="st"><span class="num">${n++}</span><h2>Warm-up. Подумай перед чтением:</h2></div><ol>${warm.map(w=>`<li>${esc(w)}</li>`).join("")}</ol>`:""}<p class="mut small" style="margin-top:12px">Подчёркнутые слова уже переведены. Нажми на любое слово, чтобы увидеть перевод.</p></div></div></div></section>
+  <section class="sec"><div class="wrap text"><div class="st"><span class="num">${n++}</span><h2>Read the text. После каждой части ответь на вопрос.</h2></div>`;
+  it.parts.forEach((p,i)=>{
+    if(i>R.part)return;
+    h+=`<div class="part">${tts?`<button class="listen" data-say="${i}"><svg viewBox="0 0 16 16"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path d="M11 5c1.5 1.5 1.5 4.5 0 6" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>Слушать</button>`:""}${p.p.map(x=>`<p>${tokens(x)}</p>`).join("")}</div>`;
+    h+=qHtml(p.q,"p"+i,R.ans["p"+i]);
+  });
+  if(R.part>=it.parts.length){
+    if(it.notes&&it.notes.length)h+=`<div class="st" style="margin-top:20px"><span class="num">${n++}</span><h2>Интересные выражения. Почему так говорят?</h2></div><div class="notes">${it.notes.map(x=>`<div class="note"><span class="ph">${esc(x.p)}</span><q>${esc(x.ex)}</q><p>${esc(x.why)}</p>${x.no?`<div class="no">Не так: <s>${esc(x.no.replace(/ \(.*\)$/,""))}</s>${/ \(.*\)$/.test(x.no)?esc(x.no.match(/ \(.*\)$/)[0]):""}</div>`:""}</div>`).join("")}</div>`;
+    h+=`<div class="st" style="margin-top:20px"><span class="num">${n++}</span><h2>Exercises. Выбери правильный вариант.</h2></div>`;
+    it.ex.forEach((q,i)=>{if(i<=R.ex)h+=qHtml(q,"e"+i,R.ans["e"+i])});
+  }
+  if(R.fin){
+    const nx=all().find(x=>!S.done[x.id]&&x.id!==it.id);
+    const all5=scoreOf()===it.parts.length+it.ex.length;
+    h+=`<div class="end pal"><img class="cat" style="margin:0 auto 12px" src="${cat("party")}" alt=""><div class="big ink">+${esc(R.gain)}</div>${/Сериал/.test(it.kind)?`<p><b>Вот это поворот! Что же будет дальше?</b></p>`:all5?`<p><b>Идеально, всё с первой попытки!</b></p>`:""}<p>очков · ${scoreOf()}/${it.parts.length+it.ex.length} с первой попытки · серия ${streak()} дн.</p>${nx?`<p class="mut">Дальше: ${esc(nx.title)} — ${esc(nx.ru)}</p><button class="pri" data-open="${esc(nx.id)}">Читать дальше</button> `:""}<button class="back" id="rHome">На главную</button></div>`;
+  }
+  $("paper").innerHTML=h+`</div></section>`;
+}
+function scoreOf(){return Object.values(R.ans).filter(a=>a.ok&&a.tried.length===1).length}
+function answer(key,i){
+  const it=all().find(x=>x.id===R.id);
+  const q=key[0]==="p"?it.parts[+key.slice(1)].q:it.ex[+key.slice(1)];
+  const a=R.ans[key]||(R.ans[key]={tried:[],ok:false});if(a.ok)return;
+  a.tried.push(i);
+  if(i===q.a){a.ok=true;
+    if(key[0]==="p")R.part=+key.slice(1)+1;
+    else{const k=+key.slice(1);if(k+1<it.ex.length)R.ex=k+1;else finish(it)}
+  }
+  const y=scrollY;draw();scrollTo(0,y);
+  if(R.cele){const e=R.cele.earned;R.cele=null;celebrate(e)}
+}
+function finish(it){
+  const sc=scoreOf(),of=it.parts.length+it.ex.length;
+  R.gain=S.done[it.id]?sc:10+sc*2;
+  S.xp+=R.gain;S.done[it.id]={score:sc,of,date:today()};
+  const first=!S.days.includes(today());
+  if(first){S.days.push(today());const st=streak();S.best=Math.max(S.best||0,st);
+    let earned=false;if(st%7===0&&(S.freeze||0)<2){S.freeze=(S.freeze||0)+1;earned=true}
+    R.cele={earned};}
+  R.fin=true;save();
+}
+function close(){R=null;document.body.classList.remove("reading");pop(null);home();try{tts?.stop()}catch(e){}}
+
+/* ---------- word popup ---------- */
+const P=$("pop");let popWord=null;
+function pop(el,ru,note){
+  if(!el){P.style.display="none";popWord=null;return}
+  const w=el.textContent;popWord={en:w,ru:ru||""};
+  P.innerHTML=`<b>${esc(w)}</b><div>${ru?esc(ru):"Перевожу…"}</div>${note?`<div class="small" style="opacity:.8">${esc(note)}</div>`:""}${ru&&!S.words.some(x=>x.en.toLowerCase()===w.toLowerCase())?`<button id="addW">В мой словарь</button>`:ru?`<div class="small" style="opacity:.8">Уже в словаре</div>`:""}`;
+  P.style.display="block";
+  const r=el.getBoundingClientRect(),pw=P.offsetWidth;
+  P.style.left=Math.max(8,Math.min(innerWidth-pw-8,r.left))+"px";
+  P.style.top=(r.bottom+8+P.offsetHeight>innerHeight?r.top-P.offsetHeight-8:r.bottom+8)+"px";
+}
+const cache={};
+async function lookup(el){
+  if(el.dataset.ru){pop(el,el.dataset.ru);return}
+  const w=el.textContent,ctx=el.closest("p")?.textContent||"",k=w.toLowerCase()+"|"+ctx.slice(0,40);
+  if(cache[k]){pop(el,cache[k].ru,cache[k].note);return}
+  if(!sample){pop(el,"перевод доступен только для подчёркнутых слов");popWord=null;P.querySelector("#addW")?.remove();return}
+  pop(el,"");
+  try{
+    const r=await sample.json(`You help a Russian speaker (level A2-B1) read English. Translate the English word "${w}" as it is used in this sentence into Russian. Sentence: "${ctx}". Reply only with JSON {"ru":"short Russian translation, 1-3 words","note":"optional very short note in Russian about form or usage, or empty string"}.`);
+    cache[k]={ru:String(r.ru||"?"),note:String(r.note||"")};
+    if(popWord&&popWord.en===w)pop(el,cache[k].ru,cache[k].note);
+  }catch(e){if(popWord&&popWord.en===w)pop(el,"не получилось перевести")}
+}
+
+/* ---------- generator ---------- */
+async function generate(){
+  if(!sample){$("gMsg").textContent="Генерация недоступна в этом просмотре. Попроси Claude в чате — он добавит статью.";return}
+  const topic=$("gCustom").value.trim()||$("gTopic").value,lv=$("gLevel").value;
+  $("gGo").disabled=true;$("gMsg").textContent="Пишу статью… обычно это 20–40 секунд.";
+  try{
+    const r=await sample.json(`Write an original, engaging magazine-style article in English for a Russian-speaking learner at CEFR level ${lv} (she is lazy about reading, so make it lively, concrete and a little funny; her goal is to read romantic comedies). Topic: "${topic}". 3 parts, each 2 short paragraphs, 200-280 words in total. Use mostly common words for ${lv}. Mark 4-6 useful or harder words in each part as {word|русский перевод} (exact form as in the text). After each part one comprehension question with 3 short English options. Then 5 exercises: 2 grammar (articles a/an/some, countable/uncountable, or past simple, in context of the text), 1 True/False about the text (options ["True","False"]), 2 vocabulary (English word or phrase from the text -> choose Russian meaning). Each exercise has "why": short explanation in Russian. Correct answer index "a" must vary (not always 0). Also 3-4 "notes": interesting expressions or grammar from the text that a Russian speaker would find tricky (set phrases, prepositions, false friends, phrasal verbs, idioms); for each give "p" (the expression), "ex" (the exact sentence fragment from the text), "why" (2-3 sentences in Russian explaining how and why it is used this way, with one extra short English example), "no" (a typical Russian-speaker mistake, or empty string). Also 2 short warm-up questions in English to think about before reading, and 2 short learning goals in Russian. Reply only with JSON: {"title":"English title","ru":"short Russian subtitle","goal":["",""],"warm":["",""],"notes":[{"p":"","ex":"","why":"","no":""}],"parts":[{"p":["paragraph","paragraph"],"q":{"q":"question","o":["","",""],"a":0}}],"ex":[{"q":"","o":["",""],"a":0,"why":""}]}`,{modelTier:"default"});
+    const ok=r&&typeof r.title==="string"&&Array.isArray(r.parts)&&r.parts.length&&r.parts.every(p=>Array.isArray(p.p)&&p.q&&Array.isArray(p.q.o)&&Number.isInteger(p.q.a))&&Array.isArray(r.ex)&&r.ex.every(q=>Array.isArray(q.o)&&Number.isInteger(q.a));
+    if(!ok)throw new Error("bad");
+    const arr=x=>Array.isArray(x)?x.map(String).slice(0,3):[];
+    const it={id:"g"+Date.now(),kind:"Новая статья",level:lv,min:5,title:r.title,ru:String(r.ru||topic),goal:arr(r.goal),warm:arr(r.warm),notes:Array.isArray(r.notes)?r.notes.slice(0,5).map(x=>({p:String(x.p||""),ex:String(x.ex||""),why:String(x.why||""),no:String(x.no||"")})).filter(x=>x.p&&x.why):[],parts:r.parts.map(p=>({p:p.p.map(String),q:{q:String(p.q.q),o:p.q.o.map(String),a:p.q.a}})),ex:r.ex.map(q=>({q:String(q.q),o:q.o.map(String),a:q.a,why:String(q.why||"")}))};
+    if(!it.goal.length)delete it.goal;
+    S.gen=[...(S.gen||[]),it].slice(-30);save();$("gMsg").textContent="";$("gCustom").value="";open(it.id);
+  }catch(e){$("gMsg").textContent=e&&e.code==="rate_limited"?"Слишком много запросов, попробуй через минуту.":"Не получилось написать статью. Попробуй ещё раз."}
+  finally{$("gGo").disabled=false}
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,.w");
+  if(!t){if(!e.target.closest("#pop"))pop(null);return}
+  if(t.id==="celeOk"){$("cele").hidden=true;return}
+  if(t.id==="addW"){if(popWord&&popWord.ru){S.words.push({en:popWord.en,ru:popWord.ru,d:today()});save();$("sWords").textContent=S.words.length;t.replaceWith(Object.assign(document.createElement("div"),{className:"small",textContent:"Добавлено"}))}return}
+  if(t.classList.contains("w")){lookup(t);return}
+  pop(null);
+  if(t.dataset.open){open(t.dataset.open);return}
+  if(t.dataset.q){answer(t.dataset.q,+t.dataset.i);return}
+  if(t.dataset.say!==undefined){
+    const it=all().find(x=>x.id===R.id);
+    tts.speak(it.parts[+t.dataset.say].p.map(x=>({text:plain(x),language:"en"}))).catch(()=>{});return}
+  if(t.dataset.topic){$("gCustom").value="";$("gTopic").value=t.dataset.topic;$("gLevel").value=t.dataset.lv;$("gen").scrollIntoView({behavior:"smooth",block:"center"});return}
+  if(t.id==="rBack"||t.id==="rHome"){close();scrollTo(0,0);return}
+  if(t.id==="toGen"){$("gen").scrollIntoView({behavior:"smooth",block:"center"});return}
+  if(t.id==="gGo"){generate();return}
+  if(t.id==="wHide"){document.querySelectorAll("#wl .card").forEach(c=>c.classList.add("hide"));return}
+  if(t.classList.contains("card")){t.classList.toggle("hide");return}
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){pop(null);$("cele").hidden=true}
+  if((e.key==="Enter"||e.key===" ")&&e.target.classList?.contains("w")){e.preventDefault();lookup(e.target)}
+});
+addEventListener("scroll",()=>{if(P.style.display==="block")pop(null)},{passive:true});
+
+/* ---------- boot ---------- */
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({R}));
+function start(d){useFreeze();home();if(d&&d.R&&all().some(x=>x.id===d.R.id)){R=d.R;document.body.classList.add("reading");draw()}}
+hot?.ready?hot.ready(start):start(hot?.data??{});
+
+const C=window.claude;
+if(C&&C.use){
+  C.use("sample").then(s=>{sample=s}).catch(()=>{});
+  C.use("tts").then(t=>{tts=t;if(R)draw()}).catch(()=>{});
+  Promise.all([C.use("db"),C.use("user")]).then(async([d,u])=>{
+    if(!d||!u)return;
+    const id=await u.id();if(!id)return;
+    const snap=await Promise.race([d.doc("data/users/"+id+"/progress").get(),new Promise((_,rej)=>setTimeout(()=>rej(),10000))]);
+    db=d;uid=id;
+    if(snap.exists){S=merge(snap.data(),S);useFreeze();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(!R)home();save();}
+    else if(!snap.metadata?.fromCache&&(S.xp||S.words.length))save();
+  }).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
